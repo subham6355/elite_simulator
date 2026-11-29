@@ -1,81 +1,95 @@
-# CAPTAIN SHIELD: Operational Command Center
+# Elite Simulator (Captain Shield)
 
-A high-performance full-stack Django application engineered to simulate, monitor, and visualize cascading infrastructure failures across interconnected defense systems in real time.
+I made this project to understand how one failure can spread to other systems that depend on it.
 
----
+You have 12 systems, like Main Power, Radar and Engine. Each one depends on some others. When you click **Induce Outage** on one system, it goes offline, and the systems connected to it turn yellow (degraded) or red (offline). You can watch it spread on the dashboard.
 
-## Key Features
 
-1. **SystemNode Architecture (SQLite Database)**:
-   - Tracks operational infrastructure with `node_name`, `node_type`, `health_status` (`Online`, `Degraded`, `Offline`), and `dependent_nodes`.
-   - Handles both comma-separated and JSON formats for downstream dependency declaration.
+## What it can do
 
-2. **Recursive Python Cascading Failure Engine**:
-   - When an outage is induced on any node, it immediately transitions to `Offline`.
-   - Traverses downstream dependency chains via breadth-first search with loop/cycle prevention.
-   - Calculates cascading impacts:
-     - Nodes explicitly marked with severe coupling or critical subsystem types transition to `Offline` (Red).
-     - Nodes dependent on failed systems or running on emergency reserves degrade to `Degraded` (Yellow).
-     - Compounding failures (e.g., node was already `Degraded` when another upstream parent fails) escalate to `Offline` (Red).
-   - Atomically updates and persists all changes directly to the SQLite database.
+- Shows all systems as cards with a status: Online, Degraded or Offline
+- Induce Outage on any system and see the failure spread
+- Restore one system, or restore all of them
+- Add a new system with the Deploy Node form
+- Search and filter systems by name or status
+- Live log of what happened
+- Fleet health percentage
+- Reset to the original 12 systems
+- Admin page to add, edit or delete systems
 
-3. **Stunning Single-Page Command Dashboard**:
-   - Massive professional header reading: **"CAPTAIN SHIELD: Operational Command Center"**.
-   - Built with Tailwind CSS via CDN and custom tactical cyber-grid aesthetics.
-   - Live telemetry counters: Total Nodes, Online Nodes (Green), Degraded Nodes (Yellow), Offline Nodes (Red), and Fleet Health Percentage.
-   - Live UTC & local mission clock.
-   - Interactive system cards with real-time status pills, pulsing radar pings, and cascading dependency previews.
+## Tools used
 
-4. **Pure Vanilla JavaScript (Zero Page Refresh)**:
-   - When **"Induce Outage"** is clicked, an asynchronous `fetch` request is dispatched to `/api/nodes/<id>/induce-outage/`.
-   - Receives the affected nodes payload and dynamically transforms card borders, glows, status badges, and dots to **Red** (`Offline`) or **Yellow** (`Degraded`) instantly.
-   - Synthesizes tactical audio alerts using the Web Audio API.
-   - Real-time audit log stream documenting ground zero and multi-hop cascading failures.
-   - Global **"Restore All Systems"** and **"Simulate Reactor Breach"** command buttons.
+- Python
+- Django
+- SQLite
+- HTML, CSS and JavaScript (fetch calls to my own API)
 
----
+## How it works
 
-## Quick Start
+Every system stores the names of the systems that depend on it. When an outage starts:
 
-### 1. Requirements
-Ensure Python 3.10+ and Django are available:
-```bash
+1. The clicked system is set to Offline.
+2. The code goes through the dependent systems level by level.
+3. Each one is set to Degraded or Offline, depending on its type and what is already broken.
+4. All changes are saved together, so the data never ends up half-updated.
+5. The browser gets the result as JSON and updates the cards without reloading.
+
+The main logic is in `captain_shield/cascade.py`.
+
+## How to run it
+
+1. Download or clone this project.
+2. Open the folder in a terminal.
+3. Install what it needs:
+
+```
 pip install -r requirements.txt
 ```
 
-### 2. Apply Migrations & Seed Fleet
-```bash
+4. Create the database and add the 12 systems:
+
+```
 python manage.py migrate
 python manage.py seed_nodes
 ```
 
-### 3. Run Development Server
-```bash
+5. Start the server:
+
+```
 python manage.py runserver
 ```
-Open your browser and navigate to:
+
+6. Open http://127.0.0.1:8000/ in your browser.
+
+### Optional: admin page
+
 ```
-http://127.0.0.1:8000/
+python manage.py createsuperuser
 ```
 
----
+Then open http://127.0.0.1:8000/admin/ and log in.
 
-## API Endpoints
+## Try this
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/` | Single-page command center dashboard |
-| `GET` | `/api/nodes/` | Fetch current status of all nodes & fleet metrics |
-| `POST` | `/api/nodes/<id>/induce-outage/` | Induce outage & calculate cascading failure |
-| `POST` | `/api/nodes/<id>/restore/` | Restore an individual node to Online |
-| `POST` | `/api/nodes/restore-all/` | Restore all nodes to Online |
-| `POST` | `/api/nodes/create/` | Dynamically register a new node |
-| `POST` | `/api/nodes/reset-sample/` | Reset nodes to default sample fleet |
+Click **Induce Outage** on **Main Power**. Everything depends on it, so the failure should spread to all the systems.
 
----
+## Project files
 
-## Running Automated Tests
-```bash
-python manage.py test
-```
-All unit and integration tests verify model constraints, cascading failure calculations, cycle safety, and HTTP API endpoints.
+| File | What it does |
+|---|---|
+| `captain_shield/models.py` | The SystemNode table |
+| `captain_shield/cascade.py` | The logic that spreads a failure |
+| `captain_shield/views.py` | The API endpoints |
+| `captain_shield/management/commands/seed_nodes.py` | Adds the 12 starting systems |
+| `captain_shield/templates/` | The dashboard page |
+
+## Things I want to improve
+
+- Save the history of outages in the database
+- Add a login for the dashboard
+- Draw the dependencies as a graph
+- Put it online
+
+## Made by
+
+subham6355
