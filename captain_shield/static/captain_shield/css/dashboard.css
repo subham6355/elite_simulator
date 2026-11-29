@@ -1,0 +1,145 @@
+/* Custom styles and animations for Captain Shield Command Center - Premium Dark Emerald Green Theme */
+
+/* Deep, luxurious dark emerald green canvas background */
+.cyber-wallpaper {
+  background-color: #022c22;
+  background-image: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.25), transparent),
+    radial-gradient(circle at 15% 25%, rgba(5, 150, 105, 0.20), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(52, 211, 153, 0.15), transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(4, 47, 26, 0.4), transparent 60%),
+    linear-gradient(to bottom, #022c22, #042f1a 45%, #011d17 100%);
+  background-attachment: fixed;
+}
+
+/* Subtle mint & emerald tech-grid pattern */
+.cyber-tech-grid {
+  background-size: 40px 40px, 40px 40px, 200px 200px;
+  background-image: 
+    linear-gradient(to right, rgba(52, 211, 153, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.045) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+}
+
+/* Hexagonal subtle cyber overlay */
+.cyber-hex-pattern {
+  background-image: radial-gradient(rgba(52, 211, 153, 0.15) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Glowing translucent shield watermark animation with neon emerald aura */
+@keyframes shield-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 35px rgba(16, 185, 129, 0.25)) drop-shadow(0 0 70px rgba(52, 211, 153, 0.15));
+    opacity: 0.16;
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 55px rgba(16, 185, 129, 0.38)) drop-shadow(0 0 110px rgba(52, 211, 153, 0.25));
+    opacity: 0.23;
+    transform: scale(1.015);
+  }
+}
+
+.shield-watermark {
+  animation: shield-breathe 6s ease-in-out infinite;
+  transform-origin: center center;
+  transition: all 0.5s ease;
+}
+
+/* Circuit trace line glow */
+@keyframes circuit-flow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.circuit-path {
+  stroke-dasharray: 20 10;
+  animation: circuit-flow 20s linear infinite;
+}
+
+/* Card Glows & Dynamic Animations */
+@keyframes pulse-siren {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.4), inset 0 0 15px rgba(239, 68, 68, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(239, 68, 68, 0.8), inset 0 0 25px rgba(239, 68, 68, 0.4);
+  }
+}
+
+@keyframes pulse-amber {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.7);
+  }
+}
+
+@keyframes flash-outage {
+  0% {
+    transform: scale(0.97);
+    filter: brightness(1.8);
+  }
+  50% {
+    transform: scale(1.03);
+    filter: brightness(1.4);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.card-flash-red {
+  animation: flash-outage 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-flash-yellow {
+  animation: flash-outage 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Bright neon emerald glow for Online state */
+.online-glow {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(110, 231, 183, 0.25);
+}
+
+.degraded-glow {
+  box-shadow: 0 0 25px rgba(245, 158, 11, 0.35);
+}
+
+.offline-glow {
+  box-shadow: 0 0 35px rgba(239, 68, 68, 0.45);
+}
+
+/* Radar scanline effect with subtle mint tint */
+.scanline {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(52, 211, 153, 0.035) 50%,
+    rgba(52, 211, 153, 0.035)
+  );
+  background-size: 100% 4px;
+}
+
+/* Custom scrollbar for telemetry terminal */
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.terminal-scroll::-webkit-scrollbar-track {
+  background: #021a14;
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: #064e3b;
+  border-radius: 3px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: #047857;
+}
